@@ -4,24 +4,24 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import com.babsom.spring_6_webapp.repository.AuthorRepository;
+import com.babsom.spring_6_webapp.service.AuthorService;
 
 @Controller
 public class AuthorController {
 	
-	private final AuthorRepository repository;
+	private final AuthorService service;
 	
 	
-	public AuthorController(AuthorRepository repository) {
+	public AuthorController(AuthorService service) {
 		super();
-		this.repository = repository;
+		this.service = service;
 	}
 
 
 	@GetMapping("/authors")
 	public String getBooks (Model model) {
 		
-		model.addAttribute("authors", repository.findAll());
-		return "authors/list";
+		model.addAttribute("authors", service.findAll());
+		return "authors";
 	}
 }
